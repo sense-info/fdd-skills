@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<check feature="SampleFeature" current_stage="plan">
+  <meta>
+    <spec>document/spec/SampleFeature</spec>
+    <idea>sample-idea.md</idea>
+    <plan>sample-plan.xml</plan>
+    <ver>2026-12-05T00:00:00Z</ver>
+    <fw>Generic</fw>
+  </meta>
+  <scns>
+    <scn id="SBE-SAMPLE-01" category="mainline" status="pending">
+      <ttl>Sample scenario</ttl>
+      <ctx>sample-idea.md#sbe-sample-01</ctx>
+      <giv><st>Given sample state</st></giv>
+      <whn><act>When sample action</act></whn>
+      <thn><exp>Then sample outcome</exp></thn>
+      <evd>
+        <cmd>echo sample</cmd>
+        <code>0</code>
+        <hash>sample_hash</hash>
+      </evd>
+    </scn>
+  </scns>
+  <ra>
+    <drift>false</drift>
+    <tier>None</tier>
+    <req>none</req>
+  </ra>
+  <sync>
+    <it target="glossary.md" status="pending">Sample sync item</it>
+  </sync>
+</check>

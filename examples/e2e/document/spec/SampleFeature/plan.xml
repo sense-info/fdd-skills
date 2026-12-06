@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plan feature="SampleFeature">
+  <meta>
+    <spec>document/spec/SampleFeature</spec>
+    <idea>sample-idea.md</idea>
+    <upd>2026-12-05T00:00:00Z</upd>
+    <fw>Generic</fw>
+  </meta>
+  <stgs>
+    <stg index="1" name="Sample" status="in_progress">
+      <tsk id="T-01">Sample task</tsk>
+      <acc>Sample acceptance</acc>
+      <fb>Sample fallback</fb>
+    </stg>
+  </stgs>
+</plan>

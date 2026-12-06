@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<history>
+  <round index="0" type="cs">
+    <src>history.1.xml</src>
+    <done>
+      <item>Sample summary item.</item>
+    </done>
+    <stage>
+      <item>Sample stage handoff.</item>
+    </stage>
+    <blk>
+      <item>No blockers.</item>
+    </blk>
+    <next>
+      <item>Run sprint task 1.</item>
+    </next>
+  </round>
+</history>

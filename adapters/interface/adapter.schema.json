@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FDD Adapter",
+  "type": "object",
+  "required": ["adapter_version", "project_id", "paths", "naming", "validation", "guards"],
+  "properties": {
+    "adapter_version": { "type": "integer", "minimum": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "paths": {
+      "type": "object",
+      "required": ["workspace_root", "spec_root", "current_spec_file", "flow_llm_file", "flow_full_file"],
+      "properties": {
+        "workspace_root": { "type": "string" },
+        "spec_root": { "type": "string" },
+        "current_spec_file": { "type": "string" },
+        "flow_llm_file": { "type": "string" },
+        "flow_full_file": { "type": "string" },
+        "prompts_root": { "type": "string" },
+        "skills_root": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "naming": {
+      "type": "object",
+      "required": ["xml_naming_version", "history_round_next_tag", "history_cycle_type_value"],
+      "properties": {
+        "xml_naming_version": { "type": "string", "enum": ["v1"] },
+        "history_round_next_tag": { "type": "string", "enum": ["next"] },
+        "history_cycle_type_value": { "type": "string", "enum": ["cs"] }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["docker", "local"] },
+        "docker": {
+          "type": "object",
+          "properties": {
+            "compose_file": { "type": "string" },
+            "service_php": { "type": "string" },
+            "service_db": { "type": "string" },
+            "command_map": { "type": "object", "additionalProperties": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "local": {
+          "type": "object",
+          "properties": {
+            "command_map": { "type": "object", "additionalProperties": { "type": "string" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "guards": {
+      "type": "object",
+      "required": ["forbid_absolute_paths", "require_preflight_pass", "allowed_path_prefixes"],
+      "properties": {
+        "forbid_absolute_paths": { "type": "boolean" },
+        "require_preflight_pass": { "type": "boolean" },
+        "allowed_path_prefixes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

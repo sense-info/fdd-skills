@@ -1,0 +1,23 @@
+adapter_version: 1
+project_id: generic
+paths:
+  workspace_root: .
+  spec_root: document/spec
+  current_spec_file: document/spec/.current-spec.xml
+  flow_llm_file: document/flow.llm.md
+  flow_full_file: document/flow.md
+naming:
+  xml_naming_version: v1
+  history_round_next_tag: next
+  history_cycle_type_value: cs
+validation:
+  mode: local
+  local:
+    command_map:
+      smoke: php
+guards:
+  forbid_absolute_paths: true
+  require_preflight_pass: true
+  allowed_path_prefixes:
+    - document/
+    - .github/

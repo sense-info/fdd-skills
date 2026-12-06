@@ -1,0 +1,42 @@
+name: fdd-skills-core-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml jsonschema
+
+      - name: Lint skills and prompts frontmatter
+        run: |
+          python runner/lint_skills.py .
+
+      - name: Validate generic adapter with preflight (template mode)
+        run: |
+          python runner/preflight.py \
+            --adapter adapters/examples/adapter.generic.yaml \
+            --core-root . \
+            --workspace-root . \
+            --template-mode
+
+      - name: Validate docker adapter with preflight (template mode)
+        run: |
+          python runner/preflight.py \
+            --adapter adapters/examples/adapter.docker-f3cms.yaml \
+            --core-root . \
+            --workspace-root . \
+            --template-mode

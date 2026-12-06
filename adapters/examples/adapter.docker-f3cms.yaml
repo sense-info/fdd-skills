@@ -1,0 +1,31 @@
+adapter_version: 1
+project_id: docker-f3cms
+paths:
+  workspace_root: .
+  spec_root: document/spec
+  current_spec_file: document/spec/.current-spec.xml
+  flow_llm_file: document/flow.llm.md
+  flow_full_file: document/flow.md
+  prompts_root: .github/prompts
+  skills_root: .github/skills
+naming:
+  xml_naming_version: v1
+  history_round_next_tag: next
+  history_cycle_type_value: cs
+validation:
+  mode: docker
+  docker:
+    compose_file: docker-compose.yml
+    service_php: php-fpm
+    service_db: mariadb
+    command_map:
+      smoke: docker compose exec -T -e APP_ENV=develop -e ALLOW_SMOKE_WRITE=1 -e SMOKE_DB_NAME=f3cms_smoke php-fpm php
+      php_inline: docker compose exec -T php-fpm php -r
+guards:
+  forbid_absolute_paths: true
+  require_preflight_pass: true
+  allowed_path_prefixes:
+    - document/
+    - .github/
+    - www/
+    - Skills/
